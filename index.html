@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQL-пісочниця Northwind</title>
+  <meta name="claude:search" content="Сторінка для виконання SQL-запитів до навчальної бази Northwind із трьома таблицями: Products, Categories і Suppliers. Людина пише або вставляє запит SELECT, натискає «Виконати» і бачить таблицю з результатом та кількістю рядків. Ліворуч перелік таблиць і колонок, праворуч редактор запиту й результат. SQL playground, SQL sandbox, онлайн-редактор SQL на SQLite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top__text">
+      <h1>SQL-пісочниця Northwind</h1>
+      <p>Три таблиці з тестового завдання. Запит виконується у вашому браузері, дані нікуди не надсилаються.</p>
+    </div>
+    <p class="engine" id="engine">SQLite</p>
+  </header>
+
+  <main class="layout">
+    <aside class="schema" aria-labelledby="schema-title">
+      <h2 id="schema-title">Таблиці</h2>
+      <div id="tables" class="tables"></div>
+      <p class="schema__note"><code>Discontinued</code>: 0 — товар у продажу, 1 — знято з продажу.</p>
+    </aside>
+
+    <div class="work">
+      <section class="editor" aria-labelledby="editor-title">
+        <div class="editor__head">
+          <h2 id="editor-title"><label for="query">Запит</label></h2>
+          <span class="hint">Можна вставити кілька запитів через крапку з комою</span>
+        </div>
+        <textarea id="query" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" wrap="off" rows="10"></textarea>
+        <div class="editor__bar">
+          <button type="button" id="run" class="btn btn--primary" disabled>Виконати <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+          <button type="button" id="clear" class="btn">Очистити</button>
+          <p id="status" class="status" role="status" aria-live="polite">Запускаю SQLite…</p>
+        </div>
+      </section>
+
+      <section class="results" aria-labelledby="results-title">
+        <h2 id="results-title">Результат</h2>
+        <div id="results"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-data">Дані: навчальна база Northwind.</p>
+    <p>Змінити таблиці не можна: виконуються лише запити на читання. Текст запиту зберігається в цьому браузері.</p>
+  </footer>
+
+  <script src="vendor/sql-asm.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
